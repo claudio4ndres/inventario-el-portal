@@ -10,7 +10,8 @@
         <div class="col-md-4">
             <label class="form-label" for="codigo_barras">Código de barras</label>
             <input class="form-control @error('codigo_barras') is-invalid @enderror" id="codigo_barras" name="codigo_barras"
-                   value="{{ old('codigo_barras', $producto->codigo_barras) }}" required maxlength="32" autofocus>
+                   value="{{ old('codigo_barras', $producto->codigo_barras) }}" required maxlength="32" autofocus autocomplete="off"
+                   data-enter-siguiente="nombre">
             @error('codigo_barras')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
         <div class="col-md-8">
@@ -81,3 +82,17 @@
 </form>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+// El lector de código de barras envía Enter después del código: en este campo el Enter
+// pasa al campo siguiente en vez de enviar el formulario a medio llenar.
+document.querySelectorAll('[data-enter-siguiente]').forEach(campo => {
+    campo.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        document.getElementById(campo.dataset.enterSiguiente)?.focus();
+    });
+});
+</script>
+@endpush
