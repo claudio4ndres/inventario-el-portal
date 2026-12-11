@@ -5,11 +5,23 @@ Solo `main` se publica en producción (Railway); `develop` integra los cambios p
 
 | Versión | Fecha | Commit (`main`) | Línea base | Pruebas en la CI |
 |---------|-------|-----------------|------------|------------------|
+| v1.1.0 | 11-12-2026 | (al publicar en `main`) | LB-5 · Validación (H5) | 168 (1066 aserciones) |
 | Sin versión (en producción) | 24-11-2026 | `db4597b` | Operación de LB-4 (sin cambios en la aplicación) | 164 + escenario |
 | v1.0.1 | 16-11-2026 | `66d6d3e` | Mantención de LB-4 | 164 (989 aserciones) |
 | v1.0.0 | 31-10-2026 | `c6745b7` | LB-4 · MPV (H4) | 159 |
 | v0.2.0 | 29-10-2026 | `bb6925b` (`develop`) | LB-3 · Diseño (H3) | 150 |
 | v0.1.0 | 19-10-2026 | `8b9c39e` | LB-2 · Prototipo (H2) | 33 |
+
+## v1.1.0 — 11-12-2026 · LB-5 Validación (H5)
+
+No cambia la aplicación respecto de la versión en producción: congela la versión validada del hito H5 (CC-05).
+
+- Escenario simulado de 28 días en el ambiente `web-pruebas`, con los indicadores M1.1, M1.2, M2 y M3 verificados contra sus valores esperados (`docs/escenario-pruebas.md`).
+- Prueba de aceptación automatizada `AceptacionH5Test`: los 11 casos de la pauta (CA-01 a CA-11) con los tres perfiles (PR #68).
+- Prueba de aceptación guiada del 11-12-2026: 11 de 11 casos OK, con un producto real leído con lector de código de barras USB; evidencia en `docs/aceptacion/`.
+- Registro de los cambios CC-07 (retiro del OE5) y CC-08 (H6 al 18-12-2026).
+
+**Verificación:** 168 pruebas en verde en SQLite y MySQL 8.4.
 
 ## Sin versión — 24-11-2026 (en producción desde `db4597b`, PR #62)
 
