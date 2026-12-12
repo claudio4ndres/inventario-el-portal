@@ -47,4 +47,5 @@ Artisan::command('inventario:sembrar-demo', function () {
 
 // Se programa cada madrugada, antes de abrir el almacén. En el servidor basta con
 // el cron de Laravel: * * * * * php artisan schedule:run
-Schedule::command('inventario:recalcular-reorden')->dailyAt('05:00');
+// onOneServer: con varias réplicas del servicio web, la tarea corre en una sola (bloqueo en la caché de BD)
+Schedule::command('inventario:recalcular-reorden')->dailyAt('05:00')->onOneServer();
