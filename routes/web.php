@@ -28,6 +28,11 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/', PanelController::class)->name('panel');
+    // Manual de usuario integrado en la aplicación (se abre en la sección del rol)
+    Route::get('/ayuda', fn () => response()->file(base_path('docs/manual/manual-usuario.pdf'), [
+        'Content-Type' => 'application/pdf',
+        'Content-Disposition' => 'inline; filename="manual-usuario.pdf"',
+    ]))->name('ayuda');
 
     // Consulta de productos: todos los roles
     Route::get('/productos', [ProductoController::class, 'index'])->name('productos.index');

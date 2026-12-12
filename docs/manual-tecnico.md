@@ -151,6 +151,8 @@ GitHub Actions (`.github/workflows/tests.yml`) corre la batería completa en cad
 
 **Regla:** no se integra nada con la CI en rojo.
 
+**Prueba de carga.** `carga.yml` corre k6 (`tests/carga/escenario.js`) contra `web-pruebas`, nunca contra producción. Se ejecuta a mano: en la pestaña Actions, elegir «Prueba de carga» y luego «Run workflow», con los usuarios simultáneos y la duración. El resumen queda en la ejecución y como artefacto `resultado-carga`. Criterios: menos de 1 % de errores y p95 bajo 1,5 s.
+
 La relación entre cada historia, su código y sus pruebas está en [`trazabilidad.md`](trazabilidad.md).
 
 ## 9. Gestión de la configuración

@@ -1,0 +1,45 @@
+name: Prueba de carga
+
+# Prueba de cargabilidad con k6 (IL 3.2). Se ejecuta a mano desde la pestaña Actions
+# ("Run workflow") y solo contra el ambiente de pruebas: nunca contra producción.
+# El resultado queda en el resumen de la ejecución y como artefacto descargable.
+on:
+  workflow_dispatch:
+    inputs:
+      vus:
+        description: 'Usuarios simultáneos (máximo)'
+        default: '20'
+      duracion:
+        description: 'Duración de la meseta (ej. 3m)'
+        default: '3m'
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: https://web-pruebas-production-9ef5b7f1.up.railway.app
+      # Usuario de caja del escenario de pruebas (database/seeders/EscenarioPruebaSeeder.php).
+      # Si se define el secreto CARGA_PASSWORD, tiene prioridad sobre el valor de pruebas.
+      EMAIL: caja@elportal.test
+      PASSWORD: ${{ secrets.CARGA_PASSWORD || 'ElPortal2026' }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verificar que el ambiente responde
+        run: curl -fsS -o /dev/null -w "GET /up -> %{http_code}\n" "$BASE_URL/up"
+      - name: Ejecutar k6
+        run: |
+          docker run --rm -u "$(id -u)" -v "$PWD:/w" -w /w \
+            -e BASE_URL -e EMAIL -e PASSWORD \
+            -e VUS_MAX="${{ inputs.vus }}" -e DURACION="${{ inputs.duracion }}" \
+            grafana/k6:latest run tests/carga/escenario.js
+      - name: Publicar resumen
+        if: always()
+        run: '[ -f resultado-carga.md ] && cat resultado-carga.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultado-carga
+          path: resultado-carga.*
