@@ -37,9 +37,13 @@ class RecepcionController extends Controller
             ? $orden->detalles()->orderBy('id')->get()->map(fn ($d) => ['producto_id' => $d->producto_id, 'cantidad' => $d->cantidad])->all()
             : [[]];
 
+        $productos = Producto::where('activo', true)->orderBy('nombre')->get(['id', 'nombre', 'codigo_barras']);
+
         return view('recepciones.create', [
             'proveedores' => Proveedor::where('activo', true)->orderBy('razon_social')->get(),
-            'productos' => Producto::where('activo', true)->orderBy('nombre')->get(['id', 'nombre', 'codigo_barras']),
+            'productos' => $productos,
+            // Mapa código → producto para el escaneo con el lector de código de barras
+            'escaneo' => $productos->map(fn ($p) => ['id' => $p->id, 'codigo' => (string) $p->codigo_barras, 'nombre' => $p->nombre])->values(),
             'ordenes' => $ordenes,
             'orden' => $orden,
             'lineasIniciales' => $lineas,
