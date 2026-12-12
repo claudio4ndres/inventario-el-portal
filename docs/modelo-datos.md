@@ -152,6 +152,19 @@ erDiagram
 5. **Los montos se guardan como enteros en CLP**, porque el peso chileno no usa decimales. Esto evita errores de redondeo.
 6. **El orden de salida de los lotes es FEFO** (*first expired, first out*), una variante del criterio FIFO: sale primero el lote que vence antes y, a igual vencimiento, el que ingresó primero. Es el orden recomendado para perecibles (Decreto 977, art. 106).
 
+## Reglas ejecutadas en la base de datos
+
+Además de las claves foráneas con `RESTRICT`, el motor ejecuta tres reglas. Están en la migración `2026_12_12_000001_add_reglas_de_datos_en_bd.php` y se escriben para MySQL y para SQLite.
+
+| Objeto | Tipo | Qué hace | Control |
+|---|---|---|---|
+| `v_stock_productos` | Vista | Stock de cada producto como suma de los saldos de sus lotes. La consulta de alertas de reorden la usa. | C5, K1, K3 |
+| `trg_movimientos_no_update` | Trigger `BEFORE UPDATE` | Rechaza cualquier modificación de la bitácora. Una corrección se registra como movimiento `AJUSTE`. | K8 |
+| `trg_movimientos_no_delete` | Trigger `BEFORE DELETE` | Rechaza el borrado de movimientos. | K8 |
+| `trg_movimientos_valido` | Trigger `BEFORE INSERT` | Rechaza un tipo fuera de `ENTRADA`, `SALIDA`, `AJUSTE` y `MERMA`, o una cantidad menor o igual a cero. | K8 |
+
+Así la regla se cumple aunque alguien escriba en la base de datos sin pasar por la aplicación, por ejemplo desde una consola SQL. Las pruebas están en `tests/Feature/ReglasBaseDatosTest.php`.
+
 ## Diccionario de datos (resumen)
 
 | Tabla | Campo | Tipo | Restricción | Descripción |
