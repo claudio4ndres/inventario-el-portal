@@ -5,7 +5,7 @@ Solo `main` se publica en producción (Railway); `develop` integra los cambios p
 
 | Versión | Fecha | Commit (`main`) | Línea base | Pruebas en la CI |
 |---------|-------|-----------------|------------|------------------|
-| v1.1.0 | 11-12-2026 | (al publicar en `main`) | LB-5 · Validación (H5) | 168 (1066 aserciones) |
+| v1.1.0 | 11-12-2026 | `5c73840` | LB-5 · Validación (H5) | 168 (1066 aserciones) |
 | Sin versión (en producción) | 24-11-2026 | `db4597b` | Operación de LB-4 (sin cambios en la aplicación) | 164 + escenario |
 | v1.0.1 | 16-11-2026 | `66d6d3e` | Mantención de LB-4 | 164 (989 aserciones) |
 | v1.0.0 | 31-10-2026 | `c6745b7` | LB-4 · MPV (H4) | 159 |

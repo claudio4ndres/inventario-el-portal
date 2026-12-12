@@ -65,6 +65,9 @@
                 @endif
             </ul>
             <ul class="navbar-nav">
+                {{-- Manual de usuario: abre la sección del rol (páginas del manual-usuario.pdf) --}}
+                @php($paginaAyuda = ['vendedor' => 8, 'bodeguero' => 10, 'administrador' => 14][$u->rol] ?? 1)
+                <li class="nav-item"><a class="nav-link" href="{{ route('ayuda') }}#page={{ $paginaAyuda }}" target="_blank" rel="noopener" title="Manual de usuario"><i class="bi bi-question-circle"></i> Ayuda</a></li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-circle"></i> {{ $u->name }}</a>
                     <ul class="dropdown-menu dropdown-menu-end">

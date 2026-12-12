@@ -66,8 +66,9 @@ class Producto extends Model
     {
         return $query->where('activo', true)
             ->where('punto_reorden', '>', 0)
+            // El stock lo calcula la vista v_stock_productos en el motor de base de datos
             ->whereRaw(
-                '(select coalesce(sum(l.cantidad_disponible), 0) from lotes l where l.producto_id = productos.id) <= productos.punto_reorden'
+                '(select v.stock from v_stock_productos v where v.producto_id = productos.id) <= productos.punto_reorden'
             );
     }
 
