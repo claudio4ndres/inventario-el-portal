@@ -16,6 +16,7 @@
                     <i class="bi bi-bar-chart-steps"></i> Recalcular ABC</button>
             </form>
             {{-- HU16: carga masiva del catálogo desde CSV --}}
+            <a class="btn btn-outline-success" href="{{ route('productos.exportar') }}" title="Todos los productos con stock, reposición, vencimientos, valorización, ventas y mermas; hojas Productos, Lotes y Resumen con filtros"><i class="bi bi-file-earmark-excel"></i> Exportar Excel</a>
             <a class="btn btn-outline-primary" href="{{ route('productos.importar') }}"><i class="bi bi-file-earmark-arrow-up"></i> Importar CSV</a>
             <a class="btn btn-success" href="{{ route('productos.create') }}"><i class="bi bi-plus-lg"></i> Nuevo producto</a>
         </div>

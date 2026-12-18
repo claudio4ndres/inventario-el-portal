@@ -106,6 +106,8 @@ class EscenarioPruebaSeeder extends Seeder
     {
         $this->admin = User::create(['name' => 'Administrador (pruebas)', 'email' => 'admin@elportal.test', 'password' => 'ElPortal2026', 'rol' => User::ADMINISTRADOR]);
         $this->caja = User::create(['name' => 'Caja (pruebas)', 'email' => 'caja@elportal.test', 'password' => 'ElPortal2026', 'rol' => User::VENDEDOR]);
+        // Segunda caja: permite demostrar dos ventas simultáneas del mismo producto (FEFO con bloqueo de filas)
+        User::create(['name' => 'Caja 2 (pruebas)', 'email' => 'caja2@elportal.test', 'password' => 'ElPortal2026', 'rol' => User::VENDEDOR]);
         $this->bodega = User::create(['name' => 'Bodega (pruebas)', 'email' => 'bodega@elportal.test', 'password' => 'ElPortal2026', 'rol' => User::BODEGUERO]);
 
         $this->proveedores = [

@@ -4,6 +4,7 @@ use App\Http\Controllers\AlertaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClasificacionAbcController;
 use App\Http\Controllers\ConteoController;
+use App\Http\Controllers\ExportacionInventarioController;
 use App\Http\Controllers\ImportacionCatalogoController;
 use App\Http\Controllers\IndicadorController;
 use App\Http\Controllers\LoteController;
@@ -47,6 +48,8 @@ Route::middleware('auth')->group(function () {
         Route::patch('/productos/{producto}/estado', [ProductoController::class, 'toggle'])->name('productos.toggle');
 
         // HU16: importar el catálogo inicial desde CSV (subir → vista previa → confirmar)
+        // Exportación del inventario completo a Excel (productos, lotes y resumen)
+        Route::get('/productos/exportar', ExportacionInventarioController::class)->name('productos.exportar');
         Route::get('/productos/importar', [ImportacionCatalogoController::class, 'create'])->name('productos.importar');
         Route::get('/productos/importar/plantilla', [ImportacionCatalogoController::class, 'plantilla'])->name('productos.importar.plantilla');
         Route::post('/productos/importar/vista-previa', [ImportacionCatalogoController::class, 'vistaPrevia'])->name('productos.importar.vista-previa');
